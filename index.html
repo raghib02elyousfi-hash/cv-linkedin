@@ -4,24 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ProyectatuCarrera · CV, LinkedIn y orientación laboral</title>
-<meta name="description" content="Optimización de CV, revisión de LinkedIn y orientación laboral con Raghib El Yousfi. Te digo exactamente dónde falla tu candidatura, antes de que pagues nada.">
+<meta name="description" content="Optimización de CV, revisión de LinkedIn y orientación laboral con Raghib El Yousfi. Diagnóstico gratis, entrega en menos de 48 h y hasta 3 correcciones incluidas.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E4A52">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Paleta de marca (fija) */
   :root{
     --oil:#0E4A52;
     --oil-dark:#0A363C;
     --coral:#E8664F;
     --coral-dark:#C2462F;
-    --ink:#13262A;
-    --mist:#E6F0F0;
-    --white:#FFFFFF;
     --max:1120px;
+
+    /* Tokens semánticos: modo claro */
+    --bg:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-alt:#E6F0F0;
+    --surface-tint:#fdf1ee;
+    --text:#13262A;
+    --text-soft:#3a4a4c;
+    --text-muted:#5c6e70;
+    --heading:var(--oil);
+    --accent-text:var(--coral-dark);
+    --border:#e3ecea;
+    --border-strong:#d7e4e2;
+    --primary-bg:var(--oil);
+    --primary-bg-hover:var(--oil-dark);
+    --primary-fg:#FFFFFF;
+    --header-bg:rgba(255,255,255,0.93);
+    --deep:var(--oil-dark);
+    --shadow:rgba(14,74,82,0.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B1E21;
+      --surface:#112A2E;
+      --surface-alt:#0E2528;
+      --surface-tint:#2a1c19;
+      --text:#E4EEEE;
+      --text-soft:#B9CCCB;
+      --text-muted:#8FA6A6;
+      --heading:#EAF4F3;
+      --accent-text:#F0846F;
+      --border:#1F3B3F;
+      --border-strong:#26474B;
+      --primary-bg:var(--coral);
+      --primary-bg-hover:#d4553f;
+      --primary-fg:#1a0d0a;
+      --header-bg:rgba(11,30,33,0.9);
+      --deep:#071517;
+      --shadow:rgba(0,0,0,0.55);
+    }
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; scroll-padding-top:80px;}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
@@ -30,190 +70,150 @@
   body{
     margin:0;
     font-family:'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-    color:var(--ink);
-    background:var(--white);
+    color:var(--text);
+    background:var(--bg);
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
-
   img, svg{max-width:100%; display:block;}
-
   a{color:inherit; text-decoration:none;}
-
   :focus-visible{
-    outline:3px solid var(--coral-dark);
+    outline:3px solid var(--coral);
     outline-offset:3px;
     border-radius:4px;
   }
-
-  .wrap{
-    max-width:var(--max);
-    margin:0 auto;
-    padding:0 24px;
+  .skip-link{
+    position:absolute; left:12px; top:-60px; z-index:100;
+    background:var(--primary-bg); color:var(--primary-fg);
+    padding:10px 16px; border-radius:8px; font-weight:600;
   }
-
-  .hand{
-    font-family:'Caveat', cursive;
-    font-weight:600;
-  }
+  .skip-link:focus{top:12px;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+  .hand{font-family:'Caveat', cursive; font-weight:600;}
 
   /* ---------- header ---------- */
   .site-header{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(255,255,255,0.93);
+    position:sticky; top:0; z-index:50;
+    background:var(--header-bg);
     backdrop-filter:blur(6px);
-    border-bottom:1px solid #d8e6e4;
+    border-bottom:1px solid var(--border);
   }
   .site-header .wrap{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    min-height:68px;
-    gap:16px;
+    display:flex; align-items:center; justify-content:space-between;
+    min-height:68px; gap:16px;
   }
-  .logo{
-    font-weight:800;
-    font-size:1.2rem;
-    color:var(--oil);
-    letter-spacing:-0.01em;
-    white-space:nowrap;
-  }
-  .logo span{color:var(--coral-dark);}
-  .main-nav{
-    display:flex;
-    gap:28px;
-  }
+  .logo{font-weight:800; font-size:1.2rem; color:var(--heading); letter-spacing:-0.01em; white-space:nowrap;}
+  .logo span{color:var(--accent-text);}
+  .main-nav{display:flex; gap:28px;}
   .main-nav a{
-    font-size:0.96rem;
-    font-weight:500;
-    color:var(--ink);
-    padding:6px 2px;
-    border-bottom:2px solid transparent;
+    font-size:0.96rem; font-weight:500; color:var(--text);
+    padding:6px 2px; border-bottom:2px solid transparent;
   }
   .main-nav a:hover{border-bottom-color:var(--coral);}
+  .header-actions{display:flex; align-items:center; gap:10px;}
   .header-cta{
-    display:inline-flex;
-    align-items:center;
-    background:var(--oil);
-    color:var(--white);
-    font-weight:600;
-    font-size:0.92rem;
-    padding:10px 18px;
-    border-radius:8px;
-    white-space:nowrap;
+    display:inline-flex; align-items:center;
+    background:var(--primary-bg); color:var(--primary-fg);
+    font-weight:600; font-size:0.92rem;
+    padding:10px 18px; border-radius:8px; white-space:nowrap;
     transition:background 0.15s ease;
   }
-  .header-cta:hover{background:var(--oil-dark);}
-  @media (max-width:760px){
-    .main-nav{display:none;}
+  .header-cta:hover{background:var(--primary-bg-hover);}
+  .menu-toggle{
+    display:none;
+    width:44px; height:44px;
+    border:1px solid var(--border-strong); border-radius:8px;
+    background:transparent; color:var(--text);
+    cursor:pointer; align-items:center; justify-content:center;
+  }
+  .menu-toggle svg{width:22px; height:22px;}
+  @media (max-width:860px){
+    .menu-toggle{display:inline-flex;}
+    .main-nav{
+      display:none;
+      position:absolute; left:0; right:0; top:100%;
+      flex-direction:column; gap:0;
+      background:var(--bg);
+      border-bottom:1px solid var(--border);
+      padding:8px 24px 16px;
+    }
+    .main-nav.is-open{display:flex;}
+    .main-nav a{padding:14px 0; border-bottom:1px solid var(--border); font-size:1.05rem;}
+    .main-nav a:last-child{border-bottom:none;}
+  }
+  @media (max-width:420px){
+    .header-cta{display:none;}
   }
 
   /* ---------- buttons ---------- */
   .btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    font-family:inherit;
-    font-weight:600;
-    font-size:1rem;
-    padding:14px 26px;
-    border-radius:10px;
-    cursor:pointer;
-    border:2px solid transparent;
-    transition:transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:inherit; font-weight:600; font-size:1rem;
+    padding:14px 26px; border-radius:10px; cursor:pointer;
+    border:2px solid transparent; min-height:48px;
+    transition:transform 0.12s ease, background 0.15s ease;
   }
   .btn:hover{transform:translateY(-1px);}
-  .btn-primary{background:var(--oil); color:var(--white);}
-  .btn-primary:hover{background:var(--oil-dark);}
-  .btn-secondary{background:var(--white); color:var(--coral-dark); border-color:var(--coral);}
-  .btn-secondary:hover{background:#fdf1ee;}
-  .btn-on-dark{background:var(--coral); color:var(--white);}
-  .btn-on-dark:hover{background:var(--coral-dark);}
-  .btn-on-dark-outline{background:transparent; color:var(--white); border-color:rgba(255,255,255,0.55);}
+  .btn-primary{background:var(--primary-bg); color:var(--primary-fg);}
+  .btn-primary:hover{background:var(--primary-bg-hover);}
+  .btn-secondary{background:transparent; color:var(--accent-text); border-color:var(--coral);}
+  .btn-secondary:hover{background:var(--surface-tint);}
+  .btn-on-dark{background:var(--coral); color:#1a0d0a;}
+  .btn-on-dark:hover{background:#f07a64;}
+  .btn-on-dark-outline{background:transparent; color:#fff; border-color:rgba(255,255,255,0.55);}
   .btn-on-dark-outline:hover{background:rgba(255,255,255,0.1);}
   .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
 
   /* ---------- hero ---------- */
   .hero{
     padding:76px 0 64px;
-    background:
-      radial-gradient(circle at 85% 8%, rgba(232,102,79,0.07), transparent 42%),
-      var(--white);
+    background:radial-gradient(circle at 85% 8%, rgba(232,102,79,0.08), transparent 42%), var(--bg);
   }
-  .hero .wrap{
-    display:grid;
-    grid-template-columns:1.05fr 1fr;
-    gap:56px;
-    align-items:center;
-  }
+  .hero .wrap{display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center;}
   .eyebrow{
-    display:inline-block;
-    font-size:0.86rem;
-    font-weight:600;
-    color:var(--coral-dark);
-    background:#fdf1ee;
-    padding:6px 14px;
-    border-radius:20px;
-    margin-bottom:18px;
+    display:inline-block; font-size:0.86rem; font-weight:600;
+    color:var(--accent-text); background:var(--surface-tint);
+    padding:6px 14px; border-radius:20px; margin-bottom:18px;
   }
   .hero h1{
-    font-size:clamp(2.1rem, 4.2vw, 3.1rem);
-    line-height:1.12;
-    margin:0 0 20px;
-    color:var(--oil);
-    letter-spacing:-0.015em;
+    font-size:clamp(2.1rem, 4.2vw, 3.1rem); line-height:1.12;
+    margin:0 0 20px; color:var(--heading); letter-spacing:-0.015em;
   }
-  .hero h1 em{
-    font-style:normal;
-    color:var(--coral-dark);
+  .hero h1 em{font-style:normal; color:var(--accent-text);}
+  .hero p.lead{font-size:1.14rem; color:var(--text-soft); max-width:460px; margin:0 0 30px;}
+  .proof{
+    list-style:none; margin:28px 0 0; padding:0;
+    display:grid; grid-template-columns:repeat(4, auto); gap:10px 24px;
+    justify-content:start;
   }
-  .hero p.lead{
-    font-size:1.14rem;
-    color:#3a4a4c;
-    max-width:460px;
-    margin:0 0 30px;
-  }
-  .hero .note{
-    margin-top:18px;
-    font-size:0.9rem;
-    color:#5c6e70;
-  }
+  .proof li{display:flex; flex-direction:column; line-height:1.2;}
+  .proof strong{font-size:1.35rem; color:var(--heading); letter-spacing:-0.01em;}
+  .proof span{font-size:0.84rem; color:var(--text-muted);}
 
-  /* hero visual: marked-up CV */
-  .cv-figure{
-    position:relative;
-    justify-self:center;
-  }
+  .cv-figure{position:relative; justify-self:center;}
   .cv-card{
-    background:var(--white);
-    border:1px solid #e3ecea;
-    border-radius:10px;
-    box-shadow:0 22px 46px -18px rgba(14,74,82,0.28);
-    transform:rotate(-2.2deg);
-    padding:26px 26px 30px;
-    width:320px;
+    background:#fff; border:1px solid #e3ecea; border-radius:10px;
+    box-shadow:0 22px 46px -18px var(--shadow);
+    transform:rotate(-2.2deg); padding:26px 26px 30px; width:320px;
   }
   .cv-sticky{
-    position:absolute;
-    top:-18px;
-    right:-26px;
-    background:#fff6b8;
-    color:#5b5230;
-    padding:10px 14px 12px;
-    border-radius:4px;
+    position:absolute; top:-18px; right:-26px; z-index:1;
+    background:#fff6b8; color:#5b5230;
+    padding:10px 14px 12px; border-radius:4px;
     box-shadow:0 8px 16px -6px rgba(0,0,0,0.25);
-    transform:rotate(5deg);
-    font-size:1.15rem;
-    line-height:1.1;
+    transform:rotate(5deg); font-size:1.15rem; line-height:1.1;
   }
   @media (max-width:980px){
     .hero .wrap{grid-template-columns:1fr; text-align:center;}
     .hero p.lead{margin-left:auto; margin-right:auto;}
-    .btn-row{justify-content:center;}
+    .hero .btn-row{justify-content:center;}
+    .proof{justify-content:center; grid-template-columns:repeat(4, auto);}
     .cv-sticky{right:-6px;}
+  }
+  @media (max-width:560px){
+    .hero{padding:48px 0 48px;}
+    .hero .btn-row .btn{width:100%;}
+    .proof{grid-template-columns:repeat(2, 1fr); gap:16px;}
   }
   @media (max-width:420px){
     .cv-card{width:100%; max-width:300px;}
@@ -221,272 +221,195 @@
 
   /* ---------- sections generic ---------- */
   section{padding:72px 0;}
-  .section-head{
-    max-width:620px;
-    margin:0 0 44px;
-  }
+  @media (max-width:560px){ section{padding:56px 0;} }
+  .alt{background:var(--surface-alt);}
+  .section-head{max-width:620px; margin:0 0 44px;}
   .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
-  .section-tag{
-    font-size:0.85rem;
-    font-weight:600;
-    color:var(--coral-dark);
-    margin:0 0 8px;
+  .section-tag{font-size:0.85rem; font-weight:600; color:var(--accent-text); margin:0 0 8px;}
+  h2{font-size:clamp(1.6rem, 3vw, 2.1rem); color:var(--heading); margin:0 0 14px; letter-spacing:-0.01em; line-height:1.2;}
+  .section-head p{color:var(--text-soft); font-size:1.04rem; margin:0;}
+  .card{
+    border:1px solid var(--border); border-radius:12px;
+    padding:28px 26px; background:var(--surface);
   }
-  h2{
-    font-size:clamp(1.6rem, 3vw, 2.1rem);
-    color:var(--oil);
-    margin:0 0 14px;
-    letter-spacing:-0.01em;
-  }
-  .section-head p{
-    color:#3a4a4c;
-    font-size:1.04rem;
-    margin:0;
-  }
+  .card h3{font-size:1.12rem; color:var(--heading); margin:0 0 10px;}
+  .card p{font-size:0.96rem; color:var(--text-soft); margin:0;}
+  .grid-3{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;}
+  @media (max-width:860px){ .grid-3{grid-template-columns:1fr;} }
+
+  /* ---------- problem ---------- */
+  .problem-card{border-left:4px solid var(--coral);}
+  .problem-card .hand{display:block; font-size:1.5rem; color:var(--accent-text); line-height:1; margin-bottom:10px;}
 
   /* ---------- services ---------- */
-  .services-grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:24px;
+  .service-num{font-family:'Caveat', cursive; font-size:2.2rem; color:var(--coral); line-height:1; margin-bottom:6px; display:block;}
+
+  /* ---------- before / after ---------- */
+  .ba{
+    display:grid; grid-template-columns:1fr auto 1fr; gap:20px; align-items:stretch;
+    max-width:960px; margin:0 auto;
   }
-  .service-card{
-    border:1px solid #e3ecea;
-    border-radius:12px;
-    padding:28px 26px;
-    background:var(--white);
+  .ba-col{border-radius:14px; padding:26px 24px; border:1px solid var(--border-strong); background:var(--surface);}
+  .ba-col h3{font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 14px; color:var(--text-muted);}
+  .ba-col.after{border:2px solid var(--coral);}
+  .ba-col.after h3{color:var(--accent-text);}
+  .ba-col ul{margin:0; padding:0; list-style:none;}
+  .ba-col li{padding:10px 0; border-top:1px solid var(--border); font-size:0.98rem;}
+  .ba-col li:first-child{border-top:none; padding-top:0;}
+  .ba-col.before li{color:var(--text-muted);}
+  .ba-col.after li{color:var(--text);}
+  .ba-col.after mark{background:rgba(232,102,79,0.16); color:inherit; padding:0 3px; border-radius:3px;}
+  .ba-arrow{display:flex; align-items:center; color:var(--coral); font-size:2rem;}
+  .ba-note{
+    text-align:center; margin:22px auto 0; max-width:620px;
+    font-size:0.86rem; color:var(--text-muted);
   }
-  .service-num{
-    font-family:'Caveat', cursive;
-    font-size:2.2rem;
-    color:var(--coral);
-    line-height:1;
-    margin-bottom:6px;
-  }
-  .service-card h3{
-    font-size:1.12rem;
-    color:var(--oil);
-    margin:0 0 10px;
-  }
-  .service-card p{
-    font-size:0.96rem;
-    color:#3a4a4c;
-    margin:0;
-  }
+  .ba-note strong{color:var(--text-soft);}
   @media (max-width:860px){
-    .services-grid{grid-template-columns:1fr;}
+    .ba{grid-template-columns:1fr;}
+    .ba-arrow{justify-content:center; transform:rotate(90deg); font-size:1.6rem;}
   }
 
   /* ---------- pricing ---------- */
-  .pricing{background:var(--mist);}
-  .pricing-grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:24px;
-    align-items:stretch;
-  }
+  .pricing-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; align-items:stretch;}
   .price-card{
-    background:var(--white);
-    border:1px solid #d7e4e2;
-    border-radius:14px;
-    padding:30px 26px;
-    display:flex;
-    flex-direction:column;
+    background:var(--surface); border:1px solid var(--border-strong);
+    border-radius:14px; padding:30px 26px; display:flex; flex-direction:column;
   }
   .price-card.is-highlight{
-    background:var(--oil);
-    color:var(--white);
-    border-color:var(--oil);
-    box-shadow:0 24px 44px -20px rgba(10,54,60,0.45);
-    transform:translateY(-6px);
+    background:var(--oil); color:#fff; border-color:var(--oil);
+    box-shadow:0 24px 44px -20px rgba(10,54,60,0.45); transform:translateY(-6px);
   }
   .price-badge{
-    display:inline-block;
-    font-size:0.8rem;
-    font-weight:600;
-    background:var(--coral);
-    color:var(--white);
-    padding:4px 12px;
-    border-radius:20px;
-    margin-bottom:14px;
-    width:fit-content;
+    display:inline-block; font-size:0.8rem; font-weight:600;
+    background:var(--coral); color:#1a0d0a;
+    padding:4px 12px; border-radius:20px; margin-bottom:14px; width:fit-content;
   }
-  .price-card h3{
-    font-size:1.1rem;
-    margin:0 0 4px;
-    color:var(--oil);
-  }
-  .price-card.is-highlight h3{color:var(--white);}
-  .price-tagline{
-    font-size:0.9rem;
-    color:#5c6e70;
-    margin:0 0 20px;
-  }
+  .price-card h3{font-size:1.1rem; margin:0 0 4px; color:var(--heading);}
+  .price-card.is-highlight h3{color:#fff;}
+  .price-tagline{font-size:0.9rem; color:var(--text-muted); margin:0 0 20px;}
   .price-card.is-highlight .price-tagline{color:#cfe3e1;}
-  .price-amount{
-    font-size:2.6rem;
-    font-weight:700;
-    color:var(--coral-dark);
-    margin-bottom:4px;
-    letter-spacing:-0.02em;
-  }
-  .price-card.is-highlight .price-amount{color:var(--coral);}
-  .price-unit{
-    font-size:0.88rem;
-    color:#5c6e70;
-    margin-bottom:22px;
-  }
+  .price-amount{font-size:2.6rem; font-weight:700; color:var(--accent-text); margin-bottom:4px; letter-spacing:-0.02em;}
+  .price-card.is-highlight .price-amount{color:#FF9A85;}
+  .price-unit{font-size:0.88rem; color:var(--text-muted); margin-bottom:22px;}
   .price-card.is-highlight .price-unit{color:#cfe3e1;}
-  .price-features{
-    list-style:none;
-    margin:0 0 26px;
-    padding:0;
-    font-size:0.94rem;
-    flex-grow:1;
-  }
-  .price-features li{
-    padding:9px 0;
-    border-top:1px solid #edf2f1;
-    display:flex;
-    gap:10px;
-  }
+  .price-features{list-style:none; margin:0 0 26px; padding:0; font-size:0.94rem; flex-grow:1;}
+  .price-features li{padding:9px 0; border-top:1px solid var(--border); display:flex; gap:10px;}
   .price-card.is-highlight .price-features li{border-top-color:rgba(255,255,255,0.14);}
   .price-features li:first-child{border-top:none;}
-  .price-features li::before{
-    content:"+";
-    color:var(--coral-dark);
-    font-weight:700;
-    flex-shrink:0;
-  }
-  .price-card.is-highlight .price-features li::before{color:var(--coral);}
+  .price-features li::before{content:"+"; color:var(--accent-text); font-weight:700; flex-shrink:0;}
+  .price-card.is-highlight .price-features li::before{color:#FF9A85;}
   .price-card .btn{width:100%;}
-
+  .price-card.is-highlight .btn-on-dark{color:#1a0d0a;}
+  .pricing-foot{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px 28px;
+    margin:36px 0 0; padding:0; list-style:none;
+    font-size:0.93rem; color:var(--text-soft);
+  }
+  .pricing-foot li::before{content:"✓ "; color:var(--accent-text); font-weight:700;}
   @media (max-width:860px){
-    .pricing-grid{grid-template-columns:1fr;}
-    .price-card.is-highlight{transform:none;}
+    .pricing-grid{grid-template-columns:1fr; max-width:440px; margin:0 auto;}
+    .price-card.is-highlight{transform:none; order:-1;}
   }
 
   /* ---------- how it works ---------- */
-  .how-grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:32px;
-  }
-  .how-step{position:relative; padding-left:4px;}
-  .how-step .step-mark{
-    font-family:'Caveat', cursive;
-    font-size:2.6rem;
-    color:var(--coral);
-    line-height:1;
-    display:block;
-    margin-bottom:8px;
-  }
-  .how-step h3{
-    color:var(--oil);
-    font-size:1.08rem;
-    margin:0 0 8px;
-  }
-  .how-step p{
-    color:#3a4a4c;
-    font-size:0.96rem;
-    margin:0;
-  }
-  @media (max-width:860px){
-    .how-grid{grid-template-columns:1fr; gap:26px;}
-  }
+  .how-step .step-mark{font-family:'Caveat', cursive; font-size:2.6rem; color:var(--coral); line-height:1; display:block; margin-bottom:8px;}
+  .how-step h3{color:var(--heading); font-size:1.08rem; margin:0 0 8px;}
+  .how-step p{color:var(--text-soft); font-size:0.96rem; margin:0;}
+  .how-grid{gap:32px;}
 
   /* ---------- about ---------- */
-  .about{background:var(--mist);}
-  .about .wrap{
-    display:grid;
-    grid-template-columns:0.9fr 1.3fr;
-    gap:48px;
-    align-items:center;
-  }
-  .about-card{
-    background:var(--white);
-    border-radius:14px;
-    padding:30px;
-    border:1px solid #d7e4e2;
-  }
+  .about .wrap{display:grid; grid-template-columns:0.9fr 1.3fr; gap:48px; align-items:center;}
+  .about-card{background:var(--surface); border-radius:14px; padding:30px; border:1px solid var(--border-strong);}
   .about-initial{
-    width:62px; height:62px;
-    border-radius:50%;
-    background:var(--oil);
-    color:var(--white);
-    font-weight:700;
-    font-size:1.4rem;
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:16px;
+    width:62px; height:62px; border-radius:50%;
+    background:var(--oil); color:#fff; font-weight:700; font-size:1.4rem;
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
   }
-  .about-card h3{color:var(--oil); margin:0 0 4px; font-size:1.1rem;}
-  .about-card .role{color:var(--coral-dark); font-size:0.9rem; font-weight:600; margin-bottom:16px;}
+  .about-card h3{color:var(--heading); margin:0 0 4px; font-size:1.1rem;}
+  .about-card .role{color:var(--accent-text); font-size:0.9rem; font-weight:600; margin:0;}
   .about-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
-  .about-tags span{
-    font-size:0.82rem;
-    background:var(--mist);
-    color:var(--oil);
-    padding:5px 11px;
-    border-radius:20px;
-  }
-  .about-copy p{color:#2d3f41; font-size:1.02rem;}
+  .about-tags span{font-size:0.82rem; background:var(--surface-alt); color:var(--heading); padding:5px 11px; border-radius:20px;}
+  .about-copy p{color:var(--text-soft); font-size:1.02rem; margin:0;}
   .about-copy p + p{margin-top:14px;}
-  @media (max-width:860px){
-    .about .wrap{grid-template-columns:1fr;}
+  @media (max-width:860px){ .about .wrap{grid-template-columns:1fr; gap:28px;} }
+
+  /* ---------- faq ---------- */
+  .faq{max-width:760px; margin:0 auto;}
+  .faq details{border-bottom:1px solid var(--border-strong);}
+  .faq details:first-child{border-top:1px solid var(--border-strong);}
+  .faq summary{
+    list-style:none; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:20px 4px; font-weight:600; font-size:1.04rem; color:var(--heading);
   }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{
+    content:"+"; font-size:1.5rem; font-weight:500; color:var(--accent-text);
+    line-height:1; transition:transform 0.2s ease; flex-shrink:0;
+  }
+  .faq details[open] summary::after{transform:rotate(45deg);}
+  .faq details p{margin:0; padding:0 4px 22px; color:var(--text-soft); max-width:640px;}
 
   /* ---------- final cta ---------- */
-  .cta-final{
-    background:var(--oil-dark);
-    color:var(--white);
-    text-align:center;
-  }
-  .cta-final h2{color:var(--white);}
-  .cta-final p{
-    color:#cfe3e1;
-    max-width:520px;
-    margin:0 auto 32px;
-    font-size:1.05rem;
-  }
+  .cta-final{background:var(--deep); color:#fff; text-align:center;}
+  .cta-final h2{color:#fff;}
+  .cta-final p{color:#cfe3e1; max-width:520px; margin:0 auto 32px; font-size:1.05rem;}
   .cta-final .btn-row{justify-content:center;}
 
   /* ---------- footer ---------- */
   footer{
-    background:var(--oil-dark);
-    color:#b9d2cf;
-    padding:36px 0 30px;
-    border-top:1px solid rgba(255,255,255,0.08);
+    background:var(--deep); color:#b9d2cf;
+    padding:36px 0 30px; border-top:1px solid rgba(255,255,255,0.08);
   }
-  footer .wrap{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:space-between;
-    align-items:center;
-    gap:16px;
-  }
-  footer .brand{color:var(--white); font-weight:700;}
+  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;}
+  footer .brand{color:#fff; font-weight:700;}
   footer .brand span{color:var(--coral);}
   footer .flinks{display:flex; gap:20px; font-size:0.92rem;}
-  footer .flinks a:hover{color:var(--white);}
-  footer small{display:block; margin-top:18px; color:#7fa0a0; font-size:0.8rem;}
+  footer .flinks a{padding:6px 0;}
+  footer .flinks a:hover{color:#fff;}
+  footer small{display:block; margin-top:18px; color:#8fb0b0; font-size:0.8rem;}
+
+  /* ---------- floating whatsapp (mobile) ---------- */
+  .wa-float{
+    display:none;
+    position:fixed; right:16px; bottom:16px; z-index:60;
+    align-items:center; gap:8px;
+    background:#1f8f4e; color:#fff; font-weight:600; font-size:0.95rem;
+    padding:12px 18px; border-radius:999px;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,0.45);
+  }
+  .wa-float svg{width:20px; height:20px;}
+  @media (max-width:760px){
+    .wa-float{display:inline-flex;}
+    footer{padding-bottom:88px;}
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="#top">Proyecta<span>tu</span>Carrera</a>
-    <nav class="main-nav" aria-label="Navegación principal">
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
       <a href="#servicios">Servicios</a>
+      <a href="#ejemplo">Ejemplo</a>
       <a href="#precios">Precios</a>
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
-    <a class="header-cta" href="https://wa.me/34671795837" target="_blank" rel="noopener">Escríbeme</a>
+    <div class="header-actions">
+      <a class="header-cta" href="https://wa.me/34671795837" target="_blank" rel="noopener">Escríbeme</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="top">
+  <span id="contenido"></span>
 
   <!-- HERO -->
   <section class="hero">
@@ -496,14 +419,18 @@
         <h1>Tu CV llega.<br>Pero no te <em>llaman</em>.</h1>
         <p class="lead">Reviso tu CV y tu LinkedIn con la misma mirada con la que los descarta un reclutador. Te digo exactamente qué está fallando, antes de que decidas pagar nada.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://www.linkedin.com/in/raghib-el-yousfi" target="_blank" rel="noopener">Pedir diagnóstico por LinkedIn</a>
-          <a class="btn btn-secondary" href="https://wa.me/34671795837" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn btn-primary" href="https://wa.me/34671795837?text=Hola%20Raghib%2C%20quiero%20el%20diagn%C3%B3stico%20gratis%20de%20mi%20CV" target="_blank" rel="noopener">Pedir diagnóstico gratis</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/raghib-el-yousfi" target="_blank" rel="noopener">Escribir por LinkedIn</a>
         </div>
-        <p class="note">Me mandas tu CV y en poco tiempo sabes dónde está el problema.</p>
+        <ul class="proof" aria-label="Lo que incluye">
+          <li><strong>0&nbsp;€</strong><span>el diagnóstico</span></li>
+          <li><strong>&lt;48&nbsp;h</strong><span>de entrega</span></li>
+          <li><strong>3</strong><span>correcciones incluidas</span></li>
+          <li><strong>ES·AR·FR</strong><span>idiomas</span></li>
+        </ul>
       </div>
-
       <div class="cv-figure">
-        <div class="cv-sticky hand">¿por qué<br>no me llaman?</div>
+        <div class="cv-sticky hand" aria-hidden="true">¿por qué<br>no me llaman?</div>
         <div class="cv-card">
           <svg viewBox="0 0 280 360" width="100%" role="img" aria-label="Ejemplo de un CV con tres fallos típicos marcados a mano: un titular genérico, un adjetivo sin contenido y una función descrita sin resultado.">
             <!-- base paper lines -->
@@ -555,27 +482,55 @@
     </div>
   </section>
 
+  <!-- PROBLEMA -->
+  <section class="alt" aria-labelledby="problema-h">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="section-tag">Por qué no te llaman</p>
+        <h2 id="problema-h">Casi nunca es tu experiencia. Es cómo está contada.</h2>
+        <p>Estos son los tres fallos que más veo, y los tres tienen arreglo.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card problem-card">
+          <span class="hand">el filtro</span>
+          <h3>No pasa el ATS</h3>
+          <p>Muchas empresas filtran los CV con un programa antes de que los lea nadie. Un formato raro o la falta de las palabras clave de la oferta, y quedas fuera.</p>
+        </div>
+        <div class="card problem-card">
+          <span class="hand">los 10 segundos</span>
+          <h3>Dice qué hacías, no qué conseguías</h3>
+          <p>"Responsable de…" no diferencia a nadie. Un reclutador quiere ver resultados, y si no los encuentra rápido pasa al siguiente.</p>
+        </div>
+        <div class="card problem-card">
+          <span class="hand">el buscador</span>
+          <h3>Tu LinkedIn no aparece</h3>
+          <p>Los reclutadores buscan por titular y aptitudes. Si los tuyos son genéricos, no sales en sus búsquedas aunque encajes en el puesto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SERVICIOS -->
-  <section id="servicios">
+  <section id="servicios" aria-labelledby="servicios-h">
     <div class="wrap">
       <div class="section-head center">
         <p class="section-tag">Qué hago</p>
-        <h2>Tres cosas, bien hechas</h2>
+        <h2 id="servicios-h">Tres cosas, bien hechas</h2>
         <p>Nada de plantillas genéricas. Trabajo sobre tu caso, tu sector y tu objetivo.</p>
       </div>
-      <div class="services-grid">
-        <div class="service-card">
-          <span class="service-num hand">01</span>
+      <div class="grid-3">
+        <div class="card">
+          <span class="service-num">01</span>
           <h3>Optimización de CV</h3>
           <p>Diagnóstico de por qué tu CV no está funcionando y reescritura completa, pensada para pasar los filtros automáticos (ATS) y para que un reclutador entienda tu valor en diez segundos.</p>
         </div>
-        <div class="service-card">
-          <span class="service-num hand">02</span>
+        <div class="card">
+          <span class="service-num">02</span>
           <h3>Revisión de LinkedIn</h3>
           <p>Titular, extracto, experiencia y, sobre todo, las aptitudes: es lo que más rastrea el buscador interno de LinkedIn cuando una empresa busca candidatos.</p>
         </div>
-        <div class="service-card">
-          <span class="service-num hand">03</span>
+        <div class="card">
+          <span class="service-num">03</span>
           <h3>Orientación laboral</h3>
           <p>Sesión de una hora para construir un plan de búsqueda realista: dónde mirar, qué formación priorizar y cómo distinguir una oferta seria de una fraudulenta.</p>
         </div>
@@ -583,16 +538,46 @@
     </div>
   </section>
 
+  <!-- ANTES / DESPUES -->
+  <section id="ejemplo" class="alt" aria-labelledby="ejemplo-h">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="section-tag">Antes y después</p>
+        <h2 id="ejemplo-h">Así cambia una experiencia cuando se cuenta bien</h2>
+        <p>Mismo trabajo, misma persona. La diferencia es lo que un reclutador entiende al leerlo.</p>
+      </div>
+      <div class="ba">
+        <div class="ba-col before">
+          <h3>Antes</h3>
+          <ul>
+            <li>Dependiente en tienda de ropa.</li>
+            <li>Atención al cliente y reposición.</li>
+            <li>Persona proactiva, responsable y con ganas de aprender.</li>
+          </ul>
+        </div>
+        <div class="ba-arrow" aria-hidden="true">→</div>
+        <div class="ba-col after">
+          <h3>Después</h3>
+          <ul>
+            <li>Atendí a una media de <mark>60 clientes al día</mark> en temporada alta.</li>
+            <li>Reorganicé la reposición del almacén y <mark>reduje a la mitad las roturas de talla</mark>.</li>
+            <li>Formé a <mark>3 compañeros nuevos</mark> en caja y en el protocolo de devoluciones.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ba-note"><strong>Ejemplo ilustrativo:</strong> no corresponde a ningún cliente real ni sus cifras son datos reales. Cuando trabajo tu CV, los números salen de lo que tú has hecho de verdad.</p>
+    </div>
+  </section>
+
   <!-- PRECIOS -->
-  <section id="precios" class="pricing">
+  <section id="precios" aria-labelledby="precios-h">
     <div class="wrap">
       <div class="section-head center">
         <p class="section-tag">Precios</p>
-        <h2>Precio cerrado, sin sorpresas</h2>
+        <h2 id="precios-h">Precio cerrado, sin sorpresas</h2>
         <p>Pagas una vez, sabes exactamente qué recibes. Sin suscripciones.</p>
       </div>
       <div class="pricing-grid">
-
         <div class="price-card">
           <h3>Básico</h3>
           <p class="price-tagline">Para quien solo necesita el CV</p>
@@ -603,9 +588,8 @@
             <li>Reescritura completa orientada a ATS</li>
             <li>Entrega en Word editable y PDF</li>
           </ul>
-          <a class="btn btn-secondary" href="https://wa.me/34671795837" target="_blank" rel="noopener">Elegir Básico</a>
+          <a class="btn btn-secondary" href="https://wa.me/34671795837?text=Hola%20Raghib%2C%20me%20interesa%20el%20plan%20B%C3%A1sico" target="_blank" rel="noopener">Elegir Básico</a>
         </div>
-
         <div class="price-card is-highlight">
           <span class="price-badge">Más elegido</span>
           <h3>Completo</h3>
@@ -617,9 +601,8 @@
             <li>Revisión de titular, extracto y experiencia en LinkedIn</li>
             <li>Ajuste de aptitudes para el buscador de LinkedIn</li>
           </ul>
-          <a class="btn btn-on-dark" href="https://wa.me/34671795837" target="_blank" rel="noopener">Elegir Completo</a>
+          <a class="btn btn-on-dark" href="https://wa.me/34671795837?text=Hola%20Raghib%2C%20me%20interesa%20el%20plan%20Completo" target="_blank" rel="noopener">Elegir Completo</a>
         </div>
-
         <div class="price-card">
           <h3>Premium</h3>
           <p class="price-tagline">CV + LinkedIn + orientación</p>
@@ -630,50 +613,60 @@
             <li>Sesión de 1 hora de orientación laboral</li>
             <li>Plan de acción personalizado</li>
           </ul>
-          <a class="btn btn-secondary" href="https://wa.me/34671795837" target="_blank" rel="noopener">Elegir Premium</a>
+          <a class="btn btn-secondary" href="https://wa.me/34671795837?text=Hola%20Raghib%2C%20me%20interesa%20el%20plan%20Premium" target="_blank" rel="noopener">Elegir Premium</a>
         </div>
-
       </div>
+      <ul class="pricing-foot">
+        <li>Entrega en menos de 48&nbsp;h</li>
+        <li>Hasta 3 correcciones incluidas</li>
+        <li>Bizum, transferencia o PayPal</li>
+      </ul>
     </div>
   </section>
 
   <!-- COMO FUNCIONA -->
-  <section id="como-funciona">
+  <section id="como-funciona" class="alt" aria-labelledby="como-h">
     <div class="wrap">
       <div class="section-head center">
         <p class="section-tag">Cómo funciona</p>
-        <h2>Tres pasos, sin vueltas</h2>
+        <h2 id="como-h">Cuatro pasos, sin vueltas</h2>
       </div>
-      <div class="how-grid">
+      <div class="how-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));">
         <div class="how-step">
-          <span class="step-mark hand">1</span>
+          <span class="step-mark">1</span>
           <h3>Me mandas tu CV</h3>
-          <p>Por LinkedIn o WhatsApp, el que te resulte más cómodo.</p>
+          <p>Por WhatsApp o LinkedIn, el que te resulte más cómodo.</p>
         </div>
         <div class="how-step">
-          <span class="step-mark hand">2</span>
+          <span class="step-mark">2</span>
           <h3>Te digo dónde falla</h3>
-          <p>Sin coste y sin compromiso: qué está penalizando tu candidatura frente a los filtros de selección.</p>
+          <p>Gratis y sin compromiso: qué está penalizando tu candidatura frente a los filtros de selección.</p>
         </div>
         <div class="how-step">
-          <span class="step-mark hand">3</span>
+          <span class="step-mark">3</span>
           <h3>Eliges tu plan</h3>
-          <p>Precio cerrado desde el principio. Sin letra pequeña.</p>
+          <p>Precio cerrado desde el principio. Pagas por Bizum, transferencia o PayPal.</p>
+        </div>
+        <div class="how-step">
+          <span class="step-mark">4</span>
+          <h3>Lo tienes en menos de 48&nbsp;h</h3>
+          <p>Y si quieres cambiar algo, tienes hasta 3 rondas de correcciones.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SOBRE MI -->
-  <section id="sobre-mi" class="about">
+  <section id="sobre-mi" class="about" aria-label="Sobre mí">
     <div class="wrap">
       <div class="about-card">
-        <div class="about-initial">RE</div>
+        <div class="about-initial" aria-hidden="true">RE</div>
         <h3>Raghib El Yousfi</h3>
         <p class="role">ProyectatuCarrera</p>
         <div class="about-tags">
           <span>Relaciones Laborales y RRHH</span>
           <span>Universidad de Valladolid</span>
+          <span>Español · Árabe · Francés</span>
         </div>
       </div>
       <div class="about-copy">
@@ -683,18 +676,53 @@
     </div>
   </section>
 
-  <!-- CTA FINAL -->
-  <section class="cta-final">
+  <!-- FAQ -->
+  <section id="preguntas" class="alt" aria-labelledby="faq-h">
     <div class="wrap">
-      <h2>Mándame tu CV y te digo dónde falla.</h2>
-      <p>Sin coste por el diagnóstico. El precio solo se aplica si decides que lo corrija.</p>
-      <div class="btn-row">
-        <a class="btn btn-on-dark" href="https://wa.me/34671795837" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        <a class="btn btn-on-dark-outline" href="https://www.linkedin.com/in/raghib-el-yousfi" target="_blank" rel="noopener">Escribir por LinkedIn</a>
+      <div class="section-head center">
+        <p class="section-tag">Preguntas frecuentes</p>
+        <h2 id="faq-h">Lo que suelen preguntarme antes de empezar</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿El diagnóstico es gratis de verdad?</summary>
+          <p>Sí. Me mandas tu CV, te digo qué está fallando y tú decides si quieres que lo corrija. Si no, no pagas nada.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tardas en entregarlo?</summary>
+          <p>Menos de 48 horas desde que me confirmas el plan y me pasas la información que necesito.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se paga?</summary>
+          <p>Por Bizum, transferencia bancaria o PayPal, lo que te resulte más cómodo.</p>
+        </details>
+        <details>
+          <summary>¿Y si no me convence el resultado?</summary>
+          <p>Todos los planes incluyen hasta 3 rondas de correcciones. Me dices qué quieres cambiar y lo ajusto.</p>
+        </details>
+        <details>
+          <summary>¿Sirve para cualquier sector?</summary>
+          <p>Sí. Los filtros y los reclutadores funcionan parecido en todos los sectores. Lo que cambia son las palabras clave y los logros que destacar, y eso lo adapto a tu caso y a las ofertas a las que apuntas.</p>
+        </details>
+        <details>
+          <summary>¿Qué haces con mis datos?</summary>
+          <p>Uso tu CV únicamente para trabajar en tu caso y no lo comparto con nadie.</p>
+        </details>
       </div>
     </div>
   </section>
 
+  <!-- CTA FINAL -->
+  <section class="cta-final" aria-labelledby="cta-h">
+    <div class="wrap">
+      <h2 id="cta-h">Mándame tu CV y te digo dónde falla.</h2>
+      <p>Sin coste por el diagnóstico. El precio solo se aplica si decides que lo corrija.</p>
+      <div class="btn-row">
+        <a class="btn btn-on-dark" href="https://wa.me/34671795837?text=Hola%20Raghib%2C%20quiero%20el%20diagn%C3%B3stico%20gratis%20de%20mi%20CV" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-on-dark-outline" href="https://www.linkedin.com/in/raghib-el-yousfi" target="_blank" rel="noopener">Escribir por LinkedIn</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -710,5 +738,26 @@
   </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/34671795837?text=Hola%20Raghib%2C%20quiero%20el%20diagn%C3%B3stico%20gratis%20de%20mi%20CV" target="_blank" rel="noopener" aria-label="Pedir diagnóstico gratis por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  Diagnóstico gratis
+</a>
+
+<script>
+  (function(){
+    var btn = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('main-nav');
+    if(!btn || !nav) return;
+    function close(){ nav.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú'); }
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      if(open){ var first = nav.querySelector('a'); if(first) first.focus(); }
+    });
+    nav.addEventListener('click', function(e){ if(e.target.tagName === 'A') close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && nav.classList.contains('is-open')){ close(); btn.focus(); } });
+  })();
+</script>
 </body>
 </html>
